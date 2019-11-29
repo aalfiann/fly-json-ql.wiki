@@ -11,7 +11,21 @@ Sorry, this documentation Wiki is still on progress. But actualy all features is
 - [modify](#modify)
 - [delete](#delete)
 
+### Query features :
+- [fields](#fields)
+- [join](#join)
+- [where](#where)
+- [between](#between)
+- [search](#search)
+- [regexp](#regexp)
+- [or](#or)
+- [sort](#sort)
+- [take](#take)
+- [skip](#skip)
+- [paginate](#paginate)
+
 ---
+
 
 ### Example Data
 For CRUD will be use this example data.
