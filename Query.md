@@ -13,6 +13,17 @@ Sorry, this documentation Wiki is still on progress. But actualy all features is
 
 ---
 
+### Example Data
+For CRUD will be use this example data.
+
+```javascript
+var data1 = [
+  {user_id:1,name:'budi',age:10},
+  {user_id:5,name:'wawan',age:20},
+  {user_id:3,name:'tono',age:30}
+];
+```
+
 ### select
 Like in RDBMS, `select` is for selecting the data.
 
@@ -43,10 +54,12 @@ Example
 var query = [
   {
     insert:{
-      into:'data_user',
+      into:data1,
       values:[
-        // add new data here
-      ] 
+        {user_id:7,name:'muhammad',age:17},
+        {user_id:8,name:'aziz',age:18},
+        {user_id:9,name:'alfian',age:19}
+      ]
     }
   }
 ];
@@ -60,19 +73,22 @@ Required property for `update` :
 - **from** {string} : name of data table.
 - **where** {array} : where clause for update.
 - **set** {object} : new object for update.
+- **key** {string|integer} : update will take a look unique key in field name.
 
 Example:
 ```javascript
 var query = [
   {
-    update: {
-      from:'data_user',
+    update:{
+      from:data1,
       where:[
-        ['name','==','aziz']
+        ['user_id','==','1']
       ],
+      key:'user_id',
       set:{
-        id:'1',
-        name:'aziz alfian'
+        user_id:1,
+        name:'budi setiawan',
+        age:23
       }
     }
   }
@@ -83,22 +99,25 @@ var query = [
 ### modify
 Modify is similar with update but the difference is, this will replace old object with the new object only.
 
-Required property for `update` :
+Required property for `modify` :
 - **from** {string} : name of data table.
 - **where** {array} : where clause for update.
 - **set** {object} : new object for update.
+- **key** {string|integer} : modify will take a look unique key in field name.
 
 Example:
 ```javascript
 var query = [
   {
-    modify: {
-      from:'data_user',
+    modify:{
+      from:data1,
       where:[
-        ['name','==','aziz']
+        ['user_id','==','1']
       ],
+      key:'user_id',
       set:{
-        name:'aziz alfian'
+        name:'budi setiawan',
+        age:23
       }
     }
   }
@@ -110,16 +129,27 @@ var query = [
 Like RDBMS, delete will remove the data depend on where clause.
 - **from** {string} : name of data table. 
 - **where** {array} : where clause for delete.
+- **key** {string|integer} : delete will take a look unique key in field name.
 
 Example:
 ```javascript
-var query = [
+var q = [
   {
-    delete: {
-      from:'data_user',
-      where:[
-        ['id','==','1']
-      ]
+    delete:{
+      from:data1,
+      or:[
+        {
+          where:[
+            ['user_id','==','1']
+          ]
+        },
+        {
+          where:[
+            ['user_id','==','5']
+          ]
+        }
+      ],
+      key:'user_id'
     }
   }
 ];
