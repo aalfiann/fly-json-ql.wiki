@@ -147,7 +147,7 @@ Like RDBMS, delete will remove the data depend on where clause.
 
 Example:
 ```javascript
-var q = [
+var query = [
   {
     delete:{
       from:data1,
@@ -223,7 +223,7 @@ var query = [
 
 Example Multiple Join Nested:
 ```javascript
-var q = [
+var query = [
   {
     select:{
       from:data1,
@@ -256,7 +256,7 @@ var q = [
 
 Example Multiple Join Nested (another version):
 ```javascript
-var q = [
+var query = [
   {
     select:{
       from:data1,
@@ -317,7 +317,7 @@ Example:
 
 Example single:
 ```javascript
-var q = [
+var query = [
   {
     select:{
       from:data1,
@@ -331,7 +331,7 @@ var q = [
 
 Example multiple:
 ```javascript
-var q = [
+var query = [
   {
     select:{
       from:data2,
