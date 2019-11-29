@@ -617,3 +617,28 @@ Note:
 - Doesn't work in nested join.
 
 > [Back to Query](#query-features-)
+
+### paginate
+Sets `skip` and `take` automatically according to the arguments. but the arguments can be string or integer.
+
+- **paginate** {array} : this is just a single array.
+
+Array structure for `paginate` is `['page','limit']`.
+
+Example:
+```javascript
+var query = [
+  {
+    select: {
+      from:data2,
+      paginate:['1','2']
+    }
+  }
+];
+```
+
+Note:
+- Only use in `select` statements.
+- Doesn't work in nested join.
+
+> [Back to Query](#query-features-)
