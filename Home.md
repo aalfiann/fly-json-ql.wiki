@@ -8,6 +8,7 @@ Welcome to the `fly-json-ql` wiki!
 - [About](#about)
 - [Get Started](#get-started)
 - [Query](https://github.com/aalfiann/fly-json-ql/wiki/Query)
+- [Ouput Format](#output-format)
 - [API](#api)
 - [Limitation](#limitation)
 
@@ -60,6 +61,67 @@ jsonql.query(q).promise().then(data => {
 ```
 
 > [Back to top](#table-of-contents)
+
+### Output Format
+This `fly-json-ql` output format query is  an array, which is describe like this : 
+- **status** {bool} : this is the status of query, if query success will return `true`.
+- **response** {object} : Will just show your data table in array. For `insert`, `update`, `modify` and `delete` will contains more two nested property name, **data** and **count**. But this will not display if your query is error.
+- **error** {object} : this will display only when an error occured.
+
+Example success query insert:
+```javascript
+[
+  { 
+    status: true,
+    response: {
+      data: [
+        {
+          id: 1,
+          name: 'aziz'
+        },
+        {
+          id: 2,
+          name: 'tika'
+        }
+      ]
+    }, 
+    count: 2
+  }
+]
+```
+
+Example success query select:
+```javascript
+[
+  { 
+    status: true,
+    response: [
+      {
+        id: 1,
+        name: 'aziz'
+      },
+      {
+        id: 2,
+        name: 'tika'
+      }
+    ]
+  }
+]
+```
+
+Example error query:
+```javascript
+[
+  { 
+    status: false,
+    error: {
+      // Error message will be appear here...
+    }
+  }
+]
+```
+
+>[Back to top](#table-of-contents)
 
 ### Limitation
 - This library is inspired from [jsonql-totaljs](https://github.com/aalfiann/jsonql-totaljs). But the features is not same and the query is quite bit different.
