@@ -349,3 +349,86 @@ Note:
 - Doesn't work in nested join.
 
 > [Back to Query](#query-features-)
+
+### between
+Creates a filter for finding a value beween two numbers.
+- **between** {array} : this is a multidimensional array, so you can set multiple between clause.
+
+Array structure for `between` is `['name','valueA','valueB']`.
+
+Example single:
+```javascript
+var query = [
+  {
+    select: {
+      from:'data_user',
+      between:[
+        ['created_at','2019-10-02 00:00:00','2019-10-03 23:59:59']
+      ]
+    }
+  }
+];
+```
+
+Example multiple:
+```javascript
+var query = [
+  {
+    select: {
+      from:'data_user',
+      between:[
+        ['created_at','2019-10-02 00:00:00','2019-10-03 23:59:59'],
+        ['activated_at','2019-10-02 00:00:00','2019-10-03 23:59:59']
+      ]
+    }
+  }
+];
+```
+
+Note:
+- Can't be used in `insert` statements.
+- Doesn't work in nested join.
+
+> [Back to Query](#query-features-)
+
+### search
+Create a text search condition. This is ignores case-sensitive.
+
+- **search** {array} : this is a multidimensional array, so you can set multiple search clause.
+
+Array structure for `search` is `['name','value']`.  
+
+Example single:
+```javascript
+var query = [
+  {
+    select:{
+      from:data2,
+      search: [
+        ['address','solo']
+      ]
+    }
+  }
+];
+```
+
+Example multiple:
+```javascript
+var query = [
+  {
+    select: {
+      from:data1,
+      search:[
+        ['name','wa'],
+        ['age',10]
+      ]
+    }
+  }
+];
+```
+
+Note:
+- Can't be used in `insert` statements.
+- Doesn't work in nested join.
+
+> [Back to Query](#query-features-)
