@@ -62,6 +62,6 @@ jsonql.query(q).promise().then(data => {
 > [Back to top](#table-of-contents)
 
 ### Limitation
-- This library is inspired from [jsonql-totaljs](https://github.com/aalfiann/jsonql-totaljs). But the features is not same and the query is quiet bit different.
+- This library is inspired from [jsonql-totaljs](https://github.com/aalfiann/jsonql-totaljs). But the features is not same and the query is quite bit different.
 
 > [Back to top](#table-of-contents)
