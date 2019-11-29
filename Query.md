@@ -474,3 +474,61 @@ Note:
 - Doesn't work in nested join.
 
 > [Back to Query](#query-features-)
+
+### or
+Creates `or`.
+
+- **or** {object} : or clause is an object.
+
+Example:
+```javascript
+var query = [
+  {
+    select: {
+      from:data1,
+      or:[
+        {
+          where:[
+            ['name','==','budi']
+          ]
+        },
+        {
+          where:[
+            ['name','==','wawan']
+          ]
+        }
+      ]
+    }
+  }
+];
+```
+
+Example mixed conditions:
+```javascript
+var query = [
+  {
+    select: {
+      from:data1,
+      or:[
+        {
+          between:[
+            ['age',20,30]
+          ],
+        },
+        {
+          where:[
+            ['name','==','tono'],
+            ['age','==',30]
+          ]
+        }
+      ]
+    }
+  }
+];
+```
+
+Note:
+- Can't be used in `insert` statements.
+- Doesn't work in nested join.
+
+> [Back to Query](#query-features-)
