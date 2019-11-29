@@ -190,3 +190,162 @@ var query = [
   }
 ];
 ```
+
+> [Back to Query](#query-features-)
+
+### join
+Join mutiple data table.
+
+Required property for `join`:
+- **name** {string} : name for joined table.
+- **from** {string} : name of data table for join.
+- **on** {array} : identifier match fields.
+- **first** {bool} : this optional but will be required and set to **true** if you want to multiple join as nested.
+
+
+Example Multiple Join:
+```javascript
+var query = [
+  {
+    select:{
+      from:data1,
+      join: [
+        {
+          name:'data2',
+          from: data2,
+          on: ['user_id','id']
+        }
+      ]
+    }
+  }
+];
+```
+
+Example Multiple Join Nested:
+```javascript
+var q = [
+  {
+    select:{
+      from:data1,
+      join: [
+        {
+          name:'data2',
+          from: data2,
+          on: ['user_id','id'],
+          join: [
+            {
+              name:'data3',
+              from: data3,
+              on: ['user_id','id'],
+              join:[
+                {
+                  name:'data4',
+                  from: data4,
+                  on: ['user_id','id']
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      nested:['data2','data3','data4']
+    }
+  }
+];
+```
+
+Example Multiple Join Nested (another version):
+```javascript
+var q = [
+  {
+    select:{
+      from:data1,
+      join: [
+        {
+          name:'data2',
+          from: data2,
+          on: ['user_id','id']
+        },
+        {
+          name:'data3',
+          from: data3,
+          on: ['user_id','id']
+        },
+        {
+          name:'data4',
+          from: data4,
+          on: ['user_id','id']
+        }
+      ],
+      nested:['data2','data3','data4']
+    }
+  }
+];
+```
+
+> [Back to Query](#query-features-)
+
+### where
+Get data by condition `where`.
+- **where** {array} : this is a multidimensional array, so you can set multiple where clause.
+
+Array structure for `where` is `['name','operator','value']`.  
+
+**where operators:**  
+Here is the comparison operator to use with `[...where]`.  
+Example:  
+- `['address','jakarta']` - Default is `===`; Case Sensitive.
+- `['address','!=','jakarta']` - Case Sensitive
+- `['address','like','Jakarta',false]` - Case Insensitive.
+- `['address','regex',/solo/]` - Support Regex.
+
+|Name				  |Details     |
+|---				  |---         |
+|`=` or `==`  |Equality|
+|`===`        |Strict Equality|
+|`!=`         |Not Equals|
+|`!==`        |Strict Not Equals|
+|`>`          |Greater than|
+|`>=`         |Greater than or equal|
+|`<`          |Less than|
+|`<=`         |Less than or equal|
+|`IN`         |Checks if the value is within an array or object|
+|`NOT`        |Not Equals (same as `!=`)|
+|`LIKE`       |Search the value|
+|`NOT LIKE`   |Search the value (opposite)|
+|`REGEX`      |Regex search|
+
+Example single:
+```javascript
+var q = [
+  {
+    select:{
+      from:data1,
+      where: [
+        ['name','==','wawan']
+      ]
+    }
+  }
+];
+```
+
+Example multiple:
+```javascript
+var q = [
+  {
+    select:{
+      from:data2,
+      where: [
+        ['address','like','a'],
+        ['address','like','ba']
+      ]
+    }
+  }
+];
+```
+
+Note:
+- Can't be used in `insert` statements.
+- Doesn't work in nested join.
+
+> [Back to Query](#query-features-)
