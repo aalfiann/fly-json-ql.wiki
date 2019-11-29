@@ -7,6 +7,7 @@ Welcome to the `fly-json-ql` wiki!
 ## Table of Contents
 - [About](#about)
 - [Get Started](#get-started)
+- [Structure](#structure)
 - [Query](https://github.com/aalfiann/fly-json-ql/wiki/Query)
 - [Ouput Format](#output-format)
 - [API](#api)
@@ -61,6 +62,96 @@ jsonql.query(q).promise().then(data => {
 ```
 
 > [Back to top](#table-of-contents)
+
+### Structure
+Query is using Json stucture so we can call it `JsonQL`. Every query must be inside array, so this will support to run multiple query as parallel in single execution.
+
+Example multiple query
+```javascript
+var q = [
+  {
+    select: {
+      from:'user',
+      where:[
+        ['name','==','wawan']
+      ]
+    }
+  },
+  {
+    select: {
+      from:'profile',
+      where:[
+        ['address','==','jakarta']
+      ]
+    }
+  }
+];
+
+jsonql.query(q).exec(function(err,data) {
+  console.log(data);
+});
+``` 
+>[Back to top](#table-of-contents)
+
+### API
+- [jsonql.query](#jsonqlqueryq)
+- [jsonql.exec](#jsonqlexeccallback)
+- [jsonql.promise](#jsonqlpromise)
+
+#### jsonql.query(q)
+- **q** {array|string|json} - this is a query.
+
+Example using array:
+```javascript
+var q = [
+  {
+    select:{
+      from:'user'
+    }
+  }
+];
+jsonql.query(q);
+```
+
+Example using object string:
+```javascript
+var q = "[{select:{from:'user'}}]";
+jsonql.query(q);
+```
+
+Example using json string:
+```javascript
+var q = "[{"select":{"from":"user"}}]";
+jsonql.query(q);
+```
+>[Back to API](#api)
+
+#### jsonql.exec(callback)
+- **callback** - Callback will display error or data.
+
+Example:
+```javascript
+jsonql.query(obj).exec((err,data) => {
+  if(err) return console.log(err);
+  console.log(data);
+});
+```
+>[Back to API](#api)
+
+#### jsonql.promise()
+This will execute query on top promise.
+
+Example:
+```javascript
+jsonql.query(obj).promise().then(data => {
+  console.log(data);
+}).catch(error => {
+  console.log(error);
+});
+```
+>[Back to API](#api)
+
+>[Back to top](#table-of-contents)
 
 ### Output Format
 This `fly-json-ql` output format query is  an array, which is describe like this : 
