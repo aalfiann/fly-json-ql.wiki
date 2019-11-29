@@ -1,4 +1,4 @@
-Sorry, this documentation Wiki is still on progress. But actualy all features is has been tested in unit tests. You can learn it from there while waiting for this documentation to be done.
+Query is using the power of `fly-json-odm` library. If you want to learn more, you can see in their [documentation](https://github.com/aalfiann/fly-json-odm/wiki).
 
 > [Back to Home](https://github.com/aalfiann/fly-json-ql/wiki/Home)
 
