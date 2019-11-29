@@ -4,7 +4,7 @@ Sorry, this documentation Wiki is still on progress. But actualy all features is
 
 ---
 
-### CRUD function :
+### CRUD function : 
 - [select](#select)
 - [insert](#insert)
 - [update](#update)
@@ -171,3 +171,22 @@ var q = [
 > [Back to CRUD](#crud-function-)
 
 ---
+
+### fields
+Choose fields to display spesific column database.
+- **fields** {array} : name of fields.
+
+Note:
+- Only be used in `select` statement.
+
+Example: 
+```javascript
+var query = [
+  {
+    select:{
+      fields:['name','age'],
+      from:data1
+    }
+  }
+];
+```
