@@ -1,4 +1,4 @@
-Query is using the power of `fly-json-odm` library. If you want to learn more, you can see in their [documentation](https://github.com/aalfiann/fly-json-odm/wiki).
+Query is using the power of [fly-json-odm](https://github.com/aalfiann/fly-json-odm) library. If you want to learn more, you can see in their [documentation](https://github.com/aalfiann/fly-json-odm/wiki).
 
 > [Back to Home](https://github.com/aalfiann/fly-json-ql/wiki/Home)
 
