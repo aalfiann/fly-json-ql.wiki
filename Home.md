@@ -8,9 +8,9 @@ Welcome to the `fly-json-ql` wiki!
 - [About](#about)
 - [Get Started](#get-started)
 - [Structure](#structure)
+- [API](#api)
 - [Query](https://github.com/aalfiann/fly-json-ql/wiki/Query)
 - [Ouput Format](#output-format)
-- [API](#api)
 - [Limitation](#limitation)
 
 ### About
@@ -99,9 +99,9 @@ jsonql.query(q).exec(function(err,data) {
 - [jsonql.promise](#jsonqlpromise)
 
 #### jsonql.query(q)
-- **q** {array|string|json} - this is a query.
+- **q** {array} - this is a query.
 
-Example using array:
+Example:
 ```javascript
 var q = [
   {
@@ -113,17 +113,6 @@ var q = [
 jsonql.query(q);
 ```
 
-Example using object string:
-```javascript
-var q = "[{select:{from:'user'}}]";
-jsonql.query(q);
-```
-
-Example using json string:
-```javascript
-var q = "[{"select":{"from":"user"}}]";
-jsonql.query(q);
-```
 >[Back to API](#api)
 
 #### jsonql.exec(callback)
