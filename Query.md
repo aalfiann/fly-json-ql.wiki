@@ -478,7 +478,7 @@ Note:
 ### or
 Creates `or`.
 
-- **or** {object} : or clause is an object.
+- **or** {array} : or clause is an object.
 
 Example:
 ```javascript
@@ -529,6 +529,91 @@ var query = [
 
 Note:
 - Can't be used in `insert` statements.
+- Doesn't work in nested join.
+
+> [Back to Query](#query-features-)
+
+### sort
+This will creates a sorting.
+
+- **sort** {array} : this is just a single array.
+
+Array structure for `sort` is `['name','desc']`.
+- [`optional`] desc is a boolean.
+- Default `desc` value is `false`.
+
+Example sort ascending:
+```javascript
+var query = [
+  {
+    select: {
+      from:data1,
+      sort:['age',false]
+    }
+  }
+];
+```
+
+Example sort descending:
+```javascript
+var query = [
+  {
+    select: {
+      from:data1,
+      sort:['age',true]
+    }
+  }
+];
+```
+
+Note:
+- Only use in `select` statements.
+- Doesn't work in nested join.
+
+> [Back to Query](#query-features-)
+
+### take
+This will takes a specific number of documents.
+
+- **take** {string|integer} : this value is number.
+
+Example:
+```javascript
+var query = [
+  {
+    select: {
+      from:data1,
+      take:2
+    }
+  }
+];
+```
+
+Note:
+- Only use in `select` statements.
+- Doesn't work in nested join.
+
+> [Back to Query](#query-features-)
+
+### skip
+This will skip a specific number of documents.
+
+- **skip** {string|integer} : this value is number.
+
+Example:
+```javascript
+var query = [
+  {
+    select: {
+      from:data1,
+      skip:2
+    }
+  }
+];
+```
+
+Note:
+- Only use in `select` statements.
 - Doesn't work in nested join.
 
 > [Back to Query](#query-features-)
