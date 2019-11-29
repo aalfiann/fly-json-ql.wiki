@@ -432,3 +432,45 @@ Note:
 - Doesn't work in nested join.
 
 > [Back to Query](#query-features-)
+
+### regexp
+Create a text search condition by regular expression. This is ignores case-sensitive.
+
+- **regexp** {array} : this is a multidimensional array, so you can set multiple regexp clause.
+
+Array structure for `regexp` is `['name','value']`.  
+
+Example single:
+```javascript
+var query = [
+  {
+    select: {
+      from:data1,
+      regexp:[
+        ['name',/tono/]
+      ]
+    }
+  }
+];
+```
+
+Example multiple:
+```javascript
+var query = [
+  {
+    select: {
+      from:data2,
+      regexp:[
+        ['email',/a@b.com/],
+        ['address',/bandung/]
+      ]
+    }
+  }
+];
+```
+
+Note:
+- Can't be used in `insert` statements.
+- Doesn't work in nested join.
+
+> [Back to Query](#query-features-)
