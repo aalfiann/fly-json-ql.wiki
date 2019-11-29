@@ -2,4 +2,4 @@ Sorry, this documentation Wiki is still on progress. But actualy all features is
 
 ---
 
-> [Back to home](https://github.com/aalfiann/fly-json-ql/wiki/Home)
+> [Back to Home](https://github.com/aalfiann/fly-json-ql/wiki/Home)
