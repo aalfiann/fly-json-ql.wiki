@@ -1,0 +1,7 @@
+Sorry, this documentation Wiki is still on progress. But actualy all features is has been tested in unit tests.
+
+You can learn it from there while waiting for this documentation to be done.
+
+---
+
+Welcome to the `fly-json-ql` wiki!
