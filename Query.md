@@ -200,7 +200,6 @@ Required property for `join`:
 - **name** {string} : name for joined table.
 - **from** {string} : name of data table for join.
 - **on** {array} : identifier match fields.
-- **first** {bool} : this optional but will be required and set to **true** if you want to multiple join as nested.
 
 
 Example Multiple Join:
