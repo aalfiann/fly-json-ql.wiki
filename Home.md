@@ -90,9 +90,13 @@ jsonql.query(q).exec(function(err,data) {
 >[Back to top](#table-of-contents)
 
 ### API
+- [jsonql.odm](#jsonqlodm)
 - [jsonql.query](#jsonqlqueryq)
 - [jsonql.exec](#jsonqlexeccallback)
 - [jsonql.promise](#jsonqlpromise)
+
+#### jsonql.odm
+This is the layer of json ODM. See the documentation [here](https://github.com/aalfiann/fly-json-odm).
 
 #### jsonql.query(q)
 - **q** {array} - this is a query.
