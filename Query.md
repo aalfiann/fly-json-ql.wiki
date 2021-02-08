@@ -23,6 +23,7 @@ Query is using the power of [fly-json-odm](https://github.com/aalfiann/fly-json-
 - [take](#take)
 - [skip](#skip)
 - [paginate](#paginate)
+- [distinct](#distinct)
 
 ---
 
@@ -638,6 +639,30 @@ var query = [
 ```
 
 Note:
+- Only use in `select` statements.
+- Doesn't work in nested join.
+
+> [Back to Query](#query-features-)
+
+### distinct
+Distinct will remove any duplicate data.
+
+- **distinct** {string} : this value is a string of fieldname.
+
+Example:
+```javascript
+var query = [
+  {
+    select: {
+      from:data1,
+      distinct:'name'
+    }
+  }
+];
+```
+
+Note:
+- If you leave empty string then distinct will check all values (very acurate but slower).
 - Only use in `select` statements.
 - Doesn't work in nested join.
 
