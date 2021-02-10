@@ -30,11 +30,11 @@ $ npm install fly-json-ql
 <script src="https://cdn.jsdelivr.net/npm/fly-json-ql@1/dist/flyjsonql.min.js"></script>
 
 <!-- Get patch fixes within a minor version -->
-<script src="https://cdn.jsdelivr.net/npm/fly-json-ql@1.1/dist/flyjsonql.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fly-json-ql@1.2/dist/flyjsonql.min.js"></script>
 
 <!-- Get a specific version -->
 <!-- Recommended for production sites! -->
-<script src="https://cdn.jsdelivr.net/npm/fly-json-ql@1.1.0/dist/flyjsonql.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fly-json-ql@1.2.0/dist/flyjsonql.min.js"></script>
 ```
 
 #### Usage
