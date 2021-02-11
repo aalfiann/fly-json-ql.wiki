@@ -19,7 +19,7 @@ Query is using the power of [fly-json-odm](https://github.com/aalfiann/fly-json-
 - [search](#search)
 - [regexp](#regexp)
 - [or](#or)
-- [sort](#sort)
+- [orderby](#orderby)
 - [take](#take)
 - [skip](#skip)
 - [paginate](#paginate)
@@ -534,34 +534,34 @@ Note:
 
 > [Back to Query](#query-features-)
 
-### sort
+### orderby
 This will creates a sorting.
 
-- **sort** {array} : this is just a single array.
+- **orderby** {array} : this is just a single array.
 
-Array structure for `sort` is `['name','desc']`.
+Array structure for `orderby` is `['name','desc']`.
 - [`optional`] desc is a boolean.
 - Default `desc` value is `false`.
 
-Example sort ascending:
+Example orderby ascending:
 ```javascript
 var query = [
   {
     select: {
       from:data1,
-      sort:['age',false]
+      orderby:['age',false]
     }
   }
 ];
 ```
 
-Example sort descending:
+Example orderby descending:
 ```javascript
 var query = [
   {
     select: {
       from:data1,
-      sort:['age',true]
+      orderby:['age',true]
     }
   }
 ];
