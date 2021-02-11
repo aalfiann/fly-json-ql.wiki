@@ -649,13 +649,25 @@ Distinct will remove any duplicate data.
 
 - **distinct** {string} : this value is a string of fieldname.
 
-Example:
+Example distinct for spesific field `name`:
 ```javascript
 var query = [
   {
     select: {
       from:data1,
       distinct:'name'
+    }
+  }
+];
+```
+
+Example distinct for all fields:
+```javascript
+var query = [
+  {
+    select: {
+      from:data1,
+      distinct:'' //just leave empty
     }
   }
 ];
