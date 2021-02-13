@@ -310,7 +310,7 @@ Example:
 |`<`          |Less than|
 |`<=`         |Less than or equal|
 |`IN`         |Checks if the value is within an array or object|
-|`NOTIN`         |Checks if the value is not within an array or object|
+|`NOT IN`         |Checks if the value is not within an array or object|
 |`NOT`        |Not Equals (same as `!=`)|
 |`LIKE`       |Search the value|
 |`NOT LIKE`   |Search the value (opposite)|
